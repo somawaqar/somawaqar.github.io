@@ -47,7 +47,7 @@ AI content creation, generative AI, AI filmmaking, AI video production, AI comme
 - [About](https://somawaqar.github.io/#about): biography and identity summary
 - [Award](https://somawaqar.github.io/#award): Best AI Content Creator of the Year 2026
 - [Expertise](https://somawaqar.github.io/#expertise): areas of AI content creation
-- [Work](https://somawaqar.github.io/#work): featured reels and posts
+- [Work](https://somawaqar.github.io/#work): AI videos (AI podcast host, AI fashion film, AI stage performance) and AI visuals (product visuals for 365 by Arvento, AI product photography, cinematic stills)
 - [Media coverage](https://somawaqar.github.io/#media): coverage of the 2026 award
 - [Training](https://somawaqar.github.io/#training): AI training and speaking
 - [FAQ](https://somawaqar.github.io/#faq): common questions about Soma Waqar

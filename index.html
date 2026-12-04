@@ -291,6 +291,23 @@ header{position:sticky;top:0;z-index:60;background:rgba(11,7,20,.72);backdrop-fi
 .tile.hl h3{font-size:1.7rem}
 
 /* ===================== WORK / PRESS (Facebook reels) ===================== */
+.works{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.wk{position:relative;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#120B22;margin:0}
+.wk.wk-wide{grid-column:span 2;aspect-ratio:auto}
+.wk video,.wk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.wk.wk-wide img{object-position:60% 50%}
+.wk > button[data-full]{position:absolute;inset:0;width:100%;height:100%;padding:0;cursor:zoom-in}
+.wk:hover img{transform:scale(1.04)}
+.wk::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,7,20,0) 55%,rgba(11,7,20,.88));pointer-events:none}
+.wk figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px;pointer-events:none}
+.wk figcaption h3{font-size:1.05rem;line-height:1.25}
+.wk figcaption small{color:#D4D4D8;font-size:.8rem}
+.wk-tag{position:absolute;z-index:2;top:14px;left:14px;font-family:var(--head);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(11,7,20,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(245,243,255,.2);padding:5px 10px;border-radius:999px;pointer-events:none}
+.wk-sound{position:absolute;z-index:3;top:10px;right:10px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(11,7,20,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(245,243,255,.25);cursor:pointer}
+.wk-sound svg{width:18px;height:18px}
+.wk-sound .on{display:none}.wk-sound[aria-pressed="true"] .on{display:inline}.wk-sound[aria-pressed="true"] .off{display:none}
+.wk-more{margin-top:22px;text-align:center;color:var(--muted);font-size:.92rem}
+.wk-more a{color:var(--lavender)}
 .reels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .reel{position:relative;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#120B22}
 .reel > a,.reel > button{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:20px;text-decoration:none;text-align:left;width:100%}
@@ -431,6 +448,7 @@ dialog .close{position:fixed;top:18px;right:18px;width:46px;height:46px;border-r
   .bento{grid-template-columns:repeat(2,1fr)}
   .tile.tall{grid-row:auto}
   .reels{grid-template-columns:repeat(3,1fr)}
+  .works{grid-template-columns:repeat(2,1fr)}
   .tvgrid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:960px){
@@ -453,6 +471,13 @@ dialog .close{position:fixed;top:18px;right:18px;width:46px;height:46px;border-r
   .bento{grid-template-columns:1fr}
   .tile.wide{grid-column:auto}
   .reels{grid-template-columns:1fr 1fr;gap:12px}
+  .works{gap:12px}
+  .wk figcaption{padding:12px}
+  .wk figcaption h3{font-size:.9rem}
+  .wk figcaption small{display:none}
+  .wk-tag{top:10px;left:10px;font-size:.58rem;padding:4px 8px}
+  .wk-sound{width:34px;height:34px;top:8px;right:8px}
+  .wk.wk-wide{aspect-ratio:16/9}
   .reel > a,.reel > button{padding:14px}
   .reel .play{width:50px;height:50px}
   .quotes{grid-template-columns:1fr}
@@ -682,18 +707,50 @@ dialog .close{position:fixed;top:18px;right:18px;width:46px;height:46px;border-r
         <span class="eyebrow">Featured work</span>
         <h2 id="work-h">From imagination <span class="edit grad">to reality</span>.</h2>
       </div>
-      <p class="lead">Selected reels and posts from Soma Waqar, Infinity Studio and partners. Tap a card to play it here; it loads from Facebook only when you tap.</p>
+      <p class="lead">A selection of AI videos and visuals by Soma Waqar: AI characters, cinematic films and product campaigns, created with generative AI.</p>
     </div>
-    <!-- WORK: each card = one Facebook URL in data-fb. Change title/label freely. -->
-    <div class="reels" id="workGrid">
-      <div class="reel reveal"><a href="https://www.facebook.com/reel/1688208956171780" target="_blank" rel="noopener" data-fb="https://www.facebook.com/reel/1688208956171780"><div class="poster p1"></div><div class="top"><span>Reel</span><span>01</span></div><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><div class="bottom"><h3>Featured reel</h3><small>Facebook · Soma Waqar</small></div></a></div>
-      <div class="reel reveal"><a href="https://www.facebook.com/reel/1511808520814388" target="_blank" rel="noopener" data-fb="https://www.facebook.com/reel/1511808520814388"><div class="poster p2"></div><div class="top"><span>Reel</span><span>02</span></div><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><div class="bottom"><h3>Featured reel</h3><small>Facebook</small></div></a></div>
-      <div class="reel reveal"><a href="https://www.facebook.com/reel/1832930894408878" target="_blank" rel="noopener" data-fb="https://www.facebook.com/reel/1832930894408878"><div class="poster p3"></div><div class="top"><span>Reel</span><span>03</span></div><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><div class="bottom"><h3>Featured reel</h3><small>Facebook</small></div></a></div>
-      <div class="reel reveal"><a href="https://www.facebook.com/InfinityStudio216/posts/pfbid031Cam54bSHS6we9JBw29rQkL7vdAtECJuzxApGeQaGBEMnDfXvUprC2fr156AsfTMl" target="_blank" rel="noopener" data-fb-post="https://www.facebook.com/InfinityStudio216/posts/pfbid031Cam54bSHS6we9JBw29rQkL7vdAtECJuzxApGeQaGBEMnDfXvUprC2fr156AsfTMl"><div class="poster p4"></div><div class="top"><span>Post</span><span>04</span></div><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><div class="bottom"><h3>Infinity Studio</h3><small>Facebook post</small></div></a></div>
-      <div class="reel reveal"><a href="https://www.facebook.com/qasfound/posts/pfbid0pHVWzBez7p8nJGo2EA9ghEhJRBUnF15hL6wcQ5ebRyFSRQyEGdGYGiDXLkUd7n1Kl" target="_blank" rel="noopener" data-fb-post="https://www.facebook.com/qasfound/posts/pfbid0pHVWzBez7p8nJGo2EA9ghEhJRBUnF15hL6wcQ5ebRyFSRQyEGdGYGiDXLkUd7n1Kl"><div class="poster p2"></div><div class="top"><span>Post</span><span>05</span></div><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><div class="bottom"><h3>Qasim Ali Shah Foundation</h3><small>Facebook post</small></div></a></div>
-      <div class="reel reveal"><a href="https://www.facebook.com/somawaqar.7/posts/pfbid0oCv2e4C8AK154ETNyt2iP5T2sBbJGpSrE2yCyU1dWKUiXzhqkzng4e8QAEc35gosl" target="_blank" rel="noopener" data-fb-post="https://www.facebook.com/somawaqar.7/posts/pfbid0oCv2e4C8AK154ETNyt2iP5T2sBbJGpSrE2yCyU1dWKUiXzhqkzng4e8QAEc35gosl"><div class="poster p1"></div><div class="top"><span>Post</span><span>06</span></div><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><div class="bottom"><h3>From Soma's profile</h3><small>Facebook post</small></div></a></div>
-      <div class="reel reveal"><a href="https://www.facebook.com/photo/?fbid=1508261111401983&amp;set=a.103324065229035" target="_blank" rel="noopener" data-fb-post="https://www.facebook.com/photo/?fbid=1508261111401983&amp;set=a.103324065229035"><div class="poster p3"></div><div class="top"><span>Photo</span><span>07</span></div><span class="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-8 7"/></svg></span><div class="bottom"><h3>Photo</h3><small>Facebook</small></div></a></div>
+    <!-- WORK: AI videos and visuals. Files live in assets/work/. -->
+    <div class="works" id="workGrid">
+      <figure class="wk wk-video reveal">
+        <video muted loop playsinline preload="none" poster="assets/work/soma-waqar-ai-podcast-host.jpg" aria-label="AI podcast host: AI character, voice and lip-sync for a talk-show format"><source src="assets/work/soma-waqar-ai-podcast-host.mp4" type="video/mp4"></video>
+        <span class="wk-tag">AI video</span>
+        <button type="button" class="wk-sound" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="off" d="m23 9-6 6M17 9l6 6"/></svg></button>
+        <figcaption><h3>AI podcast host</h3><small>AI character, voice and lip-sync for a talk-show format</small></figcaption>
+      </figure>
+      <figure class="wk wk-video reveal">
+        <video muted loop playsinline preload="none" poster="assets/work/soma-waqar-ai-fashion-film.jpg" aria-label="AI fashion film: Cinematic AI video with a European architectural setting"><source src="assets/work/soma-waqar-ai-fashion-film.mp4" type="video/mp4"></video>
+        <span class="wk-tag">AI video</span>
+        <button type="button" class="wk-sound" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="off" d="m23 9-6 6M17 9l6 6"/></svg></button>
+        <figcaption><h3>AI fashion film</h3><small>Cinematic AI video with a European architectural setting</small></figcaption>
+      </figure>
+      <figure class="wk wk-video reveal">
+        <video muted loop playsinline preload="none" poster="assets/work/soma-waqar-ai-stage-performance.jpg" aria-label="AI stage performance: AI character, voice and live-stage performance"><source src="assets/work/soma-waqar-ai-stage-performance.mp4" type="video/mp4"></video>
+        <span class="wk-tag">AI video</span>
+        <button type="button" class="wk-sound" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="off" d="m23 9-6 6M17 9l6 6"/></svg></button>
+        <figcaption><h3>AI stage performance</h3><small>AI character, voice and live-stage performance</small></figcaption>
+      </figure>
+      <figure class="wk reveal">
+        <button type="button" data-full="assets/work/soma-waqar-ai-product-visual-365-by-arvento.jpg" aria-label="Enlarge: 365 by Arvento"><img src="assets/work/soma-waqar-ai-product-visual-365-by-arvento.jpg" alt="AI-generated product visual of the 365 by Arvento fragrance bottle on blue velvet, created by Soma Waqar" width="893" height="1600" loading="lazy" decoding="async"></button>
+        <span class="wk-tag">AI visual</span>
+        <figcaption><h3>365 by Arvento</h3><small>AI product visual for a fragrance launch</small></figcaption>
+      </figure>
+      <figure class="wk reveal">
+        <button type="button" data-full="assets/work/soma-waqar-ai-product-photography-citrus.jpg" aria-label="Enlarge: Citrus splash"><img src="assets/work/soma-waqar-ai-product-photography-citrus.jpg" alt="AI-generated product photograph of a lemon with water splash under a spotlight, created by Soma Waqar" width="899" height="1600" loading="lazy" decoding="async"></button>
+        <span class="wk-tag">AI visual</span>
+        <figcaption><h3>Citrus splash</h3><small>AI product photography with high-speed splash effect</small></figcaption>
+      </figure>
+      <figure class="wk reveal">
+        <button type="button" data-full="assets/work/soma-waqar-ai-campaign-still-cufflinks.jpg" aria-label="Enlarge: Tailored details"><img src="assets/work/soma-waqar-ai-campaign-still-cufflinks.jpg" alt="AI-generated campaign still of a man fastening a cufflink on a white shirt cuff, created by Soma Waqar" width="899" height="1600" loading="lazy" decoding="async"></button>
+        <span class="wk-tag">AI visual</span>
+        <figcaption><h3>Tailored details</h3><small>AI campaign still for menswear accessories</small></figcaption>
+      </figure>
+      <figure class="wk reveal wk-wide">
+        <button type="button" data-full="assets/work/soma-waqar-ai-cinematic-still-golden-hour.jpg" aria-label="Enlarge: Golden hour"><img src="assets/work/soma-waqar-ai-cinematic-still-golden-hour.jpg" alt="AI-generated cinematic still of an elderly man standing beside a park bench at golden hour with a city skyline, created by Soma Waqar" width="1920" height="1080" loading="lazy" decoding="async"></button>
+        <span class="wk-tag">AI visual</span>
+        <figcaption><h3>Golden hour</h3><small>Cinematic AI still for storytelling content</small></figcaption>
+      </figure>
     </div>
+    <p class="wk-more reveal">More of her work on <a href="https://www.facebook.com/somawaqar.7" target="_blank" rel="noopener">Soma's Facebook</a> and <a href="https://www.facebook.com/InfinityStudio216" target="_blank" rel="noopener">Infinity Studio</a> ↗</p>
   </div>
 </section>
 
@@ -1042,6 +1099,17 @@ document.getElementById('copyBtn').addEventListener('click', () => copyText(summ
 (function(){const fig=document.getElementById('award-video');if(!fig)return;const v=fig.querySelector('video');
 v.addEventListener('play',()=>fig.classList.add('playing'));v.addEventListener('pause',()=>fig.classList.remove('playing'));
 document.querySelectorAll('[data-play="award-video"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();fig.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{v.play().catch(()=>{})},500);}));})();
+
+/* Work videos: play muted while on screen, sound toggle per card */
+(function(){const vids=[...document.querySelectorAll('.wk-video video')];if(!vids.length)return;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+vids.forEach(v=>{const btn=v.parentElement.querySelector('.wk-sound');
+  btn.addEventListener('click',()=>{const on=v.muted;vids.forEach(o=>{if(o!==v){o.muted=true;const b=o.parentElement.querySelector('.wk-sound');b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Turn sound on');}});
+    v.muted=!on;btn.setAttribute('aria-pressed',String(on));btn.setAttribute('aria-label',on?'Turn sound off':'Turn sound on');if(on){v.currentTime=0;v.play().catch(()=>{});}});
+  if(reduce){v.controls=true;}});
+if(reduce||!('IntersectionObserver' in window))return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{});}else{v.pause();}}),{threshold:.35});
+vids.forEach(v=>io.observe(v));})();
 </script>
 </body>
 </html>
