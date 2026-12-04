@@ -242,6 +242,13 @@ header{position:sticky;top:0;z-index:60;background:rgba(11,7,20,.72);backdrop-fi
 .award{background:radial-gradient(70% 60% at 50% 0%,rgba(212,175,55,.16),transparent 70%),#0A0710;border-top:1px solid rgba(212,175,55,.2);border-bottom:1px solid rgba(212,175,55,.2);overflow:hidden}
 .award .eyebrow{color:var(--gold)}
 .award-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,80px);align-items:center}
+.award-video{position:relative;max-width:340px;width:100%;margin:0 auto}
+.award-video .av-frame{border-radius:22px;padding:6px;background:linear-gradient(160deg,var(--gold-2),rgba(212,175,55,.25) 40%,rgba(212,175,55,.6));box-shadow:0 30px 80px -30px rgba(212,175,55,.45)}
+.award-video video{display:block;width:100%;aspect-ratio:9/16;height:auto;border-radius:17px;background:#000;object-fit:cover}
+.award-video .av-label{position:absolute;z-index:2;top:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:.7rem;font-weight:700;letter-spacing:.04em;color:#1a1306;background:linear-gradient(90deg,var(--gold),var(--gold-2));padding:6px 12px;border-radius:999px;pointer-events:none}
+.award-video .av-label svg{width:14px;height:14px}
+.award-video.playing .av-label{opacity:0;transition:opacity .3s}
+.award-video figcaption{text-align:center;color:var(--muted);font-size:.8rem;margin-top:12px}
 .trophy{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(212,175,55,.22),transparent 65%)}
 .trophy::before,.trophy::after{content:"";position:absolute;inset:6%;border-radius:50%;border:1px solid rgba(212,175,55,.3)}
 .trophy::after{inset:18%;border-style:dashed;animation:spin 60s linear infinite}
@@ -258,7 +265,7 @@ header{position:sticky;top:0;z-index:60;background:rgba(11,7,20,.72);backdrop-fi
 .facts li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(212,175,55,.2);font-size:.95rem}
 .facts li span:first-child{color:var(--muted)}
 .facts li span:last-child{text-align:right;font-weight:600}
-.gallery{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:14px;margin-top:64px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:64px}
 .gallery:empty{display:none}
 .gallery figure{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;border:1px solid rgba(212,175,55,.25);background:var(--bg-2)}
 .gallery figure button{display:block;width:100%;height:100%}
@@ -568,14 +575,13 @@ dialog .close{position:fixed;top:18px;right:18px;width:46px;height:46px;border-r
 <section class="award" id="award" aria-labelledby="award-h">
   <div class="wrap">
     <div class="award-grid">
-      <div class="trophy reveal" aria-hidden="true">
-        <div class="medal">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 3V2H7v1H3v3a5 5 0 0 0 4.6 5A5 5 0 0 0 11 13.9V17H8v3h8v-3h-3v-3.1A5 5 0 0 0 16.4 11 5 5 0 0 0 21 6V3h-4ZM5 6V5h2v3.9A3 3 0 0 1 5 6Zm14 0a3 3 0 0 1-2 2.9V5h2v1Z"/></svg>
-          <b class="goldtxt">Best AI Content<br>Creator of the Year</b>
-          <span class="goldtxt">2026</span>
-          <small>OSAMA TAYYAB PODCAST AWARDS</small>
-        </div>
-      </div>
+      <figure class="award-video reveal" id="award-video">
+        <span class="av-label"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 3V2H7v1H3v3a5 5 0 0 0 4.6 5A5 5 0 0 0 11 13.9V17H8v3h8v-3h-3v-3.1A5 5 0 0 0 16.4 11 5 5 0 0 0 21 6V3h-4ZM5 6V5h2v3.9A3 3 0 0 1 5 6Zm14 0a3 3 0 0 1-2 2.9V5h2v1Z"/></svg>Best AI Content Creator of the Year 2026</span>
+        <div class="av-frame"><video controls preload="metadata" playsinline poster="assets/media/soma-waqar-receiving-award-2026.jpg" width="360" height="640" aria-label="Video: Soma Waqar receiving the Best AI Content Creator of the Year award at the Osama Tayyab Podcast Awards 2026">
+          <source src="assets/media/soma-waqar-receiving-award-2026.mp4" type="video/mp4">
+        </video></div>
+        <figcaption>Soma Waqar receiving the award on stage, Osama Tayyab Podcast Awards 2026</figcaption>
+      </figure>
       <div class="reveal">
         <span class="eyebrow">Awards &amp; recognition</span>
         <h2 id="award-h">Creativity recognized. <span class="edit goldtxt">Innovation celebrated.</span></h2>
@@ -589,7 +595,7 @@ dialog .close{position:fixed;top:18px;right:18px;width:46px;height:46px;border-r
         </ul>
         <div class="cta-row">
           <a class="btn btn-gold" href="#gallery">View Award Highlights</a>
-          <a class="btn btn-ghost" href="https://www.facebook.com/somawaqar.7/posts/pfbid0oCv2e4C8AK154ETNyt2iP5T2sBbJGpSrE2yCyU1dWKUiXzhqkzng4e8QAEc35gosl" target="_blank" rel="noopener">Soma's announcement ↗</a>
+          <a class="btn btn-ghost" href="#award-video" data-play="award-video">▶ Soma's announcement</a>
         </div>
       </div>
     </div>
@@ -749,56 +755,56 @@ dialog .close{position:fixed;top:18px;right:18px;width:46px;height:46px;border-r
           <source src="assets/media/otp-awards-2026-tv-report-01.mp4" type="video/mp4">
           <a href="assets/media/otp-awards-2026-tv-report-01.mp4">Watch the Public News report</a>
         </video>
-        <figcaption><b>Public News</b><small>Osama Tayyab Podcast Awards 2026 · TV report 01</small></figcaption>
+        <figcaption><b>Soma on Public News</b><small>Osama Tayyab Podcast Awards 2026</small></figcaption>
       </figure>
       <figure class="tv reveal">
         <video controls preload="none" playsinline poster="assets/media/otp-awards-2026-tv-report-02.jpg" aria-label="News One report on the Osama Tayyab Podcast Awards 2026">
           <source src="assets/media/otp-awards-2026-tv-report-02.mp4" type="video/mp4">
           <a href="assets/media/otp-awards-2026-tv-report-02.mp4">Watch the News One report</a>
         </video>
-        <figcaption><b>News One</b><small>Osama Tayyab Podcast Awards 2026 · TV report 02</small></figcaption>
+        <figcaption><b>Soma on News One</b><small>Osama Tayyab Podcast Awards 2026</small></figcaption>
       </figure>
       <figure class="tv reveal">
         <video controls preload="none" playsinline poster="assets/media/otp-awards-2026-tv-report-03.jpg" aria-label="24 News HD report on the Osama Tayyab Podcast Awards 2026">
           <source src="assets/media/otp-awards-2026-tv-report-03.mp4" type="video/mp4">
           <a href="assets/media/otp-awards-2026-tv-report-03.mp4">Watch the 24 News HD report</a>
         </video>
-        <figcaption><b>24 News HD</b><small>Osama Tayyab Podcast Awards 2026 · TV report 03</small></figcaption>
+        <figcaption><b>Soma on 24 News HD</b><small>Osama Tayyab Podcast Awards 2026</small></figcaption>
       </figure>
       <figure class="tv reveal">
         <video controls preload="none" playsinline poster="assets/media/otp-awards-2026-tv-report-04.jpg" aria-label="Mashriq Digital report on the Osama Tayyab Podcast Awards 2026">
           <source src="assets/media/otp-awards-2026-tv-report-04.mp4" type="video/mp4">
           <a href="assets/media/otp-awards-2026-tv-report-04.mp4">Watch the Mashriq Digital report</a>
         </video>
-        <figcaption><b>Mashriq Digital</b><small>Osama Tayyab Podcast Awards 2026 · TV report 04</small></figcaption>
+        <figcaption><b>Soma on Mashriq Digital</b><small>Osama Tayyab Podcast Awards 2026</small></figcaption>
       </figure>
       <figure class="tv reveal">
         <video controls preload="none" playsinline poster="assets/media/otp-awards-2026-tv-report-05.jpg" aria-label="GNN report on the Osama Tayyab Podcast Awards 2026">
           <source src="assets/media/otp-awards-2026-tv-report-05.mp4" type="video/mp4">
           <a href="assets/media/otp-awards-2026-tv-report-05.mp4">Watch the GNN report</a>
         </video>
-        <figcaption><b>GNN</b><small>Osama Tayyab Podcast Awards 2026 · TV report 05</small></figcaption>
+        <figcaption><b>Soma on GNN</b><small>Osama Tayyab Podcast Awards 2026</small></figcaption>
       </figure>
       <figure class="tv reveal">
         <video controls preload="none" playsinline poster="assets/media/otp-awards-2026-tv-report-06.jpg" aria-label="89 News HD report on the Osama Tayyab Podcast Awards 2026">
           <source src="assets/media/otp-awards-2026-tv-report-06.mp4" type="video/mp4">
           <a href="assets/media/otp-awards-2026-tv-report-06.mp4">Watch the 89 News HD report</a>
         </video>
-        <figcaption><b>89 News HD</b><small>Osama Tayyab Podcast Awards 2026 · TV report 06</small></figcaption>
+        <figcaption><b>Soma on 89 News HD</b><small>Osama Tayyab Podcast Awards 2026</small></figcaption>
       </figure>
       <figure class="tv reveal">
         <video controls preload="none" playsinline poster="assets/media/otp-awards-2026-tv-report-07.jpg" aria-label="ABN News report on the Osama Tayyab Podcast Awards 2026">
           <source src="assets/media/otp-awards-2026-tv-report-07.mp4" type="video/mp4">
           <a href="assets/media/otp-awards-2026-tv-report-07.mp4">Watch the ABN News report</a>
         </video>
-        <figcaption><b>ABN News</b><small>Osama Tayyab Podcast Awards 2026 · TV report 07</small></figcaption>
+        <figcaption><b>Soma on ABN News</b><small>Osama Tayyab Podcast Awards 2026</small></figcaption>
       </figure>
       <figure class="tv reveal">
         <video controls preload="none" playsinline poster="assets/media/otp-awards-2026-tv-report-08.jpg" aria-label="GTV report on the Osama Tayyab Podcast Awards 2026">
           <source src="assets/media/otp-awards-2026-tv-report-08.mp4" type="video/mp4">
           <a href="assets/media/otp-awards-2026-tv-report-08.mp4">Watch the GTV report</a>
         </video>
-        <figcaption><b>GTV</b><small>Osama Tayyab Podcast Awards 2026 · TV report 08</small></figcaption>
+        <figcaption><b>Soma on GTV</b><small>Osama Tayyab Podcast Awards 2026</small></figcaption>
       </figure>
     </div>
     <div class="more reveal"><h3>More coverage on Facebook</h3><ul><li><a href="https://www.facebook.com/reel/4718499511714045" target="_blank" rel="noopener">Coverage reel 01 ↗</a></li><li><a href="https://www.facebook.com/reel/1139581412002062" target="_blank" rel="noopener">Coverage reel 02 ↗</a></li><li><a href="https://www.facebook.com/reel/1135563592526887" target="_blank" rel="noopener">Coverage reel 03 ↗</a></li><li><a href="https://www.facebook.com/reel/1873342487029762" target="_blank" rel="noopener">Coverage reel 04 ↗</a></li><li><a href="https://www.facebook.com/reel/1088309167559533" target="_blank" rel="noopener">Coverage reel 05 ↗</a></li><li><a href="https://www.facebook.com/reel/1052106321237775" target="_blank" rel="noopener">Coverage reel 06 ↗</a></li><li><a href="https://www.facebook.com/reel/1933281267642543" target="_blank" rel="noopener">Coverage reel 07 ↗</a></li><li><a href="https://www.facebook.com/reel/1706350317860293" target="_blank" rel="noopener">Coverage reel 08 ↗</a></li></ul></div>
@@ -1031,6 +1037,11 @@ form.addEventListener('submit', e => {
   else { copyText(text).then(() => { msg.textContent = 'Details copied. Paste them into a Facebook message to Soma (opening now).'; window.open('https://m.me/somawaqar.7', '_blank', 'noopener'); }, () => { msg.textContent = 'Could not copy automatically. Please select and copy your details manually.'; }); }
 });
 document.getElementById('copyBtn').addEventListener('click', () => copyText(summary()).then(() => msg.textContent = 'Inquiry details copied to clipboard.', () => msg.textContent = 'Copy failed. Please copy manually.'));
+
+/* Award video: announcement button scrolls to it and plays */
+(function(){const fig=document.getElementById('award-video');if(!fig)return;const v=fig.querySelector('video');
+v.addEventListener('play',()=>fig.classList.add('playing'));v.addEventListener('pause',()=>fig.classList.remove('playing'));
+document.querySelectorAll('[data-play="award-video"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();fig.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{v.play().catch(()=>{})},500);}));})();
 </script>
 </body>
 </html>
