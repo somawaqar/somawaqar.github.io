@@ -107,6 +107,45 @@
         { "@type": "Question", "name": "Can Soma Waqar be invited to speak?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. She accepts invitations for university seminars, corporate sessions, conferences, panels, podcasts and interviews about AI content creation." } },
         { "@type": "Question", "name": "How can I contact Soma Waqar?", "acceptedAnswer": { "@type": "Answer", "text": "Email soma@infinitytechnest.com, message her on WhatsApp at +92 333 5614445, or use the contact form on this page." } }
       ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://somawaqar.github.io/#film-try-try-again",
+      "name": "Try, Try Again! — AI animated children's film by Soma Waqar",
+      "description": "An animated children's story about a little blue bird who learns to fly by never giving up. Characters and worlds created with generative AI by Soma Waqar.",
+      "thumbnailUrl": "https://somawaqar.github.io/assets/films/soma-waqar-try-try-again-ai-animated-film.jpg",
+      "contentUrl": "https://somawaqar.github.io/assets/films/soma-waqar-try-try-again-ai-animated-film.mp4",
+      "uploadDate": "2026-12-04",
+      "duration": "PT3M56S",
+      "genre": "AI animation",
+      "creator": { "@id": "https://somawaqar.github.io/#person" },
+      "isPartOf": { "@id": "https://somawaqar.github.io/#webpage" }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://somawaqar.github.io/#film-ai-speaker",
+      "name": "The AI Speaker — AI animated talk by Soma Waqar",
+      "description": "A 3D-animated speaker talks straight to camera. Character, performance, lip-sync and set created with generative AI by Soma Waqar.",
+      "thumbnailUrl": "https://somawaqar.github.io/assets/films/soma-waqar-ai-animated-speaker.jpg",
+      "contentUrl": "https://somawaqar.github.io/assets/films/soma-waqar-ai-animated-speaker.mp4",
+      "uploadDate": "2026-12-04",
+      "duration": "PT1M44S",
+      "genre": "AI animation",
+      "creator": { "@id": "https://somawaqar.github.io/#person" },
+      "isPartOf": { "@id": "https://somawaqar.github.io/#webpage" }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://somawaqar.github.io/#film-irc-recovery",
+      "name": "A Story of Recovery — AI social drama by Soma Waqar",
+      "description": "A short AI drama made for Islamabad Rehab Clinic (IRC) that follows a young man through addiction, treatment and his return to the family. Scenes and characters created with generative AI by Soma Waqar.",
+      "thumbnailUrl": "https://somawaqar.github.io/assets/films/soma-waqar-irc-recovery-ai-film.jpg",
+      "contentUrl": "https://somawaqar.github.io/assets/films/soma-waqar-irc-recovery-ai-film.mp4",
+      "uploadDate": "2026-12-04",
+      "duration": "PT1M57S",
+      "genre": "AI drama",
+      "creator": { "@id": "https://somawaqar.github.io/#person" },
+      "isPartOf": { "@id": "https://somawaqar.github.io/#webpage" }
     }
   ]
 }
@@ -308,6 +347,35 @@ header{position:sticky;top:0;z-index:60;background:rgba(11,7,20,.72);backdrop-fi
 .wk-sound .on{display:none}.wk-sound[aria-pressed="true"] .on{display:inline}.wk-sound[aria-pressed="true"] .off{display:none}
 .wk-more{margin-top:22px;text-align:center;color:var(--muted);font-size:.92rem}
 .wk-more a{color:var(--lavender)}
+
+/* ===================== FEATURED FILMS ===================== */
+.films{background:radial-gradient(60% 50% at 80% 0%,rgba(124,58,237,.16),transparent 70%),radial-gradient(50% 50% at 0% 100%,rgba(212,175,55,.08),transparent 70%),#07050D;border-bottom:1px solid rgba(212,175,55,.15)}
+.films .eyebrow{color:var(--gold)}
+.fl-grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.fl-frame{position:relative;border-radius:22px;padding:6px;background:linear-gradient(150deg,var(--gold-2),rgba(212,175,55,.2) 35%,rgba(124,58,237,.45) 70%,rgba(212,175,55,.6));box-shadow:0 40px 100px -40px rgba(212,175,55,.4),0 30px 80px -40px rgba(124,58,237,.6)}
+.fl-frame>*{border-radius:17px}
+.fl-bg{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:cover;filter:blur(28px) brightness(.45) saturate(1.2);transform:scale(1);pointer-events:none}
+.fl-frame video{position:relative;display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:contain;background:transparent}
+.fl-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%!important;border:0;cursor:pointer;display:grid;place-items:center;color:#1a1306;background:linear-gradient(135deg,var(--gold),var(--gold-2));box-shadow:0 0 0 10px rgba(212,175,55,.18),0 18px 50px rgba(0,0,0,.5);transition:transform .25s}
+.fl-play:hover{transform:translate(-50%,-50%) scale(1.07)}
+.fl-play svg{width:34px;height:34px;margin-left:5px}
+.fl-frame.playing .fl-play{opacity:0;pointer-events:none}
+.fl-now{padding:20px 4px 0}
+.fl-tag,.fl-meta small{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2)}
+.fl-now h3{font-size:clamp(1.4rem,2.4vw,1.9rem);margin:6px 0 8px}
+.fl-now p{color:var(--muted);max-width:62ch;margin:0}
+.fl-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.fl-item{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;width:100%;text-align:left;padding:10px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:var(--text);font:inherit;cursor:pointer;transition:border-color .25s,background .25s,transform .25s}
+.fl-item:hover{border-color:rgba(212,175,55,.45);transform:translateX(3px)}
+.fl-item.is-active{border-color:var(--gold);background:linear-gradient(120deg,rgba(212,175,55,.14),rgba(124,58,237,.1))}
+.fl-item img{width:132px;height:84px;object-fit:cover;border-radius:10px;display:block}
+.fl-item img[height="1280"]{object-position:50% 30%}
+.fl-meta{display:grid;gap:4px}
+.fl-meta b{font-family:var(--head);font-size:1rem;line-height:1.25}
+.fl-meta small{color:var(--muted);letter-spacing:.04em}
+.fl-item.is-active .fl-meta small{color:var(--gold-2)}
+@media (max-width:960px){.fl-grid{grid-template-columns:1fr}.fl-list{grid-template-columns:repeat(3,1fr)}.fl-item{grid-template-columns:1fr;padding:8px}.fl-item img{width:100%;height:auto;aspect-ratio:16/10}}
+@media (max-width:640px){.fl-frame.is-vertical video{aspect-ratio:4/5}.fl-list{grid-template-columns:1fr}.fl-item{grid-template-columns:110px 1fr}.fl-item img{width:110px;aspect-ratio:16/10}.fl-play{width:66px;height:66px}.fl-play svg{width:26px;height:26px}}
 .reels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .reel{position:relative;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#120B22}
 .reel > a,.reel > button{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:20px;text-decoration:none;text-align:left;width:100%}
@@ -501,6 +569,7 @@ dialog .close{position:fixed;top:18px;right:18px;width:46px;height:46px;border-r
     <ul id="navList">
       <li><a href="#about">About</a></li>
       <li><a href="#award">Award</a></li>
+      <li><a href="#films">Films</a></li>
       <li><a href="#expertise">Expertise</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#media">Media</a></li>
@@ -630,6 +699,62 @@ dialog .close{position:fixed;top:18px;right:18px;width:46px;height:46px;border-r
       <figure><button type="button" data-full="assets/images/soma-waqar-hero.jpg" aria-label="Enlarge: With the trophy"><img src="assets/images/soma-waqar-hero.jpg" alt="Soma Waqar holding her Best AI Content Creator of the Year 2026 trophy in front of the Osama Tayyab Podcast Awards backdrop" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"></button><figcaption>With the trophy</figcaption></figure>
       <figure><button type="button" data-full="assets/images/soma-waqar-with-yumna-chattha-award-2026.jpg" aria-label="Enlarge: With Yumna Chattha"><img src="assets/images/soma-waqar-with-yumna-chattha-award-2026.jpg" alt="Soma Waqar with Yumna Chattha at the Osama Tayyab Podcast Awards 2026" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"></button><figcaption>With Yumna Chattha</figcaption></figure>
       <figure><button type="button" data-full="assets/images/soma-waqar-award-ceremony-group-2026.jpg" aria-label="Enlarge: With Shahzad Mirza, Yasir Junjua, Yumna Chattha &amp; Abid Ayub"><img src="assets/images/soma-waqar-award-ceremony-group-2026.jpg" alt="Soma Waqar with Shahzad Mirza, Yasir Junjua, Yumna Chattha and Abid Ayub at the Osama Tayyab Podcast Awards 2026 ceremony" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"></button><figcaption>With Shahzad Mirza, Yasir Junjua, Yumna Chattha &amp; Abid Ayub</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURED FILMS ===================== -->
+<!-- FILMS: long-form AI films with sound. Files live in assets/films/. Click a card to load it into the player. -->
+<section class="films" id="films" aria-labelledby="films-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">Featured films</span>
+        <h2 id="films-h">Stories told <span class="edit goldtxt">with AI</span>.</h2>
+      </div>
+      <p class="lead">Longer AI films created by Soma Waqar, from an animated children's story to a social drama. Turn the sound on.</p>
+    </div>
+    <div class="fl-grid reveal">
+      <div class="fl-stage">
+        <div class="fl-frame">
+          <img class="fl-bg" src="assets/films/soma-waqar-try-try-again-ai-animated-film.jpg" alt="" aria-hidden="true">
+          <video id="flPlayer" controls preload="none" playsinline poster="assets/films/soma-waqar-try-try-again-ai-animated-film.jpg" width="1920" height="1080" aria-label="Film: Try, Try Again!, an AI animated children's story by Soma Waqar">
+            <source src="assets/films/soma-waqar-try-try-again-ai-animated-film.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="fl-play" aria-label="Play film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <div class="fl-now" aria-live="polite">
+          <span class="fl-tag">AI animated film</span>
+          <h3 id="flTitle">Try, Try Again!</h3>
+          <p id="flDesc">An animated children's story about a little blue bird who learns to fly by never giving up. Characters and worlds created with generative AI.</p>
+        </div>
+      </div>
+      <ol class="fl-list" aria-label="Choose a film">
+        <li><button type="button" class="fl-item is-active" aria-current="true"
+          data-src="assets/films/soma-waqar-try-try-again-ai-animated-film.mp4"
+          data-poster="assets/films/soma-waqar-try-try-again-ai-animated-film.jpg"
+          data-tag="AI animated film" data-title="Try, Try Again!"
+          data-desc="An animated children's story about a little blue bird who learns to fly by never giving up. Characters and worlds created with generative AI.">
+          <img src="assets/films/soma-waqar-try-try-again-ai-animated-film.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+          <span class="fl-meta"><b>Try, Try Again!</b><small>AI animated film · 3:56</small></span>
+        </button></li>
+        <li><button type="button" class="fl-item"
+          data-src="assets/films/soma-waqar-ai-animated-speaker.mp4"
+          data-poster="assets/films/soma-waqar-ai-animated-speaker.jpg"
+          data-tag="AI animated talk" data-title="The AI Speaker"
+          data-desc="A 3D-animated speaker talks straight to camera. Character, performance, lip-sync and set created with generative AI.">
+          <img src="assets/films/soma-waqar-ai-animated-speaker.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+          <span class="fl-meta"><b>The AI Speaker</b><small>AI animated talk · 1:44</small></span>
+        </button></li>
+        <li><button type="button" class="fl-item"
+          data-src="assets/films/soma-waqar-irc-recovery-ai-film.mp4" data-vertical
+          data-poster="assets/films/soma-waqar-irc-recovery-ai-film.jpg"
+          data-tag="AI social drama" data-title="A Story of Recovery"
+          data-desc="A short AI drama made for Islamabad Rehab Clinic (IRC) that follows a young man through addiction, treatment and his return to the family. Scenes and characters created with generative AI.">
+          <img src="assets/films/soma-waqar-irc-recovery-ai-film.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async">
+          <span class="fl-meta"><b>A Story of Recovery</b><small>AI social drama · 1:57</small></span>
+        </button></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -1110,6 +1235,19 @@ vids.forEach(v=>{const btn=v.parentElement.querySelector('.wk-sound');
 if(reduce||!('IntersectionObserver' in window))return;
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{});}else{v.pause();}}),{threshold:.35});
 vids.forEach(v=>io.observe(v));})();
+
+/* Featured films: one player, click a card to load that film */
+(function(){const v=document.getElementById('flPlayer');if(!v)return;const frame=v.closest('.fl-frame'),bg=frame.querySelector('.fl-bg'),big=frame.querySelector('.fl-play');
+const items=[...document.querySelectorAll('.fl-item')],tag=document.querySelector('.fl-now .fl-tag'),title=document.getElementById('flTitle'),desc=document.getElementById('flDesc');
+const play=()=>{v.play().catch(()=>{});};
+v.addEventListener('play',()=>{frame.classList.add('playing');document.querySelectorAll('.wk-video video').forEach(o=>{if(!o.muted){o.muted=true;const b=o.parentElement.querySelector('.wk-sound');b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Turn sound on');}});});
+v.addEventListener('pause',()=>frame.classList.remove('playing'));v.addEventListener('ended',()=>frame.classList.remove('playing'));
+big.addEventListener('click',play);
+items.forEach(it=>it.addEventListener('click',()=>{if(it.classList.contains('is-active')){play();return;}
+  items.forEach(o=>{o.classList.remove('is-active');o.removeAttribute('aria-current');});it.classList.add('is-active');it.setAttribute('aria-current','true');
+  v.pause();frame.classList.toggle('is-vertical','vertical' in it.dataset);v.poster=it.dataset.poster;bg.src=it.dataset.poster;v.src=it.dataset.src;v.setAttribute('aria-label','Film: '+it.dataset.title+', by Soma Waqar');
+  tag.textContent=it.dataset.tag;title.textContent=it.dataset.title;desc.textContent=it.dataset.desc;
+  if(matchMedia('(max-width:960px)').matches)frame.scrollIntoView({behavior:'smooth',block:'center'});play();}));})();
 </script>
 </body>
 </html>

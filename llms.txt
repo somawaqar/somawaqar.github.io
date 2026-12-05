@@ -46,6 +46,7 @@ AI content creation, generative AI, AI filmmaking, AI video production, AI comme
 
 - [About](https://somawaqar.github.io/#about): biography and identity summary
 - [Award](https://somawaqar.github.io/#award): Best AI Content Creator of the Year 2026
+- [Featured films](https://somawaqar.github.io/#films): longer AI films by Soma Waqar: "Try, Try Again!" (AI animated children's story, 3:56), "The AI Speaker" (AI animated talk, 1:44) and "A Story of Recovery" (AI social drama made for Islamabad Rehab Clinic, 1:57)
 - [Expertise](https://somawaqar.github.io/#expertise): areas of AI content creation
 - [Work](https://somawaqar.github.io/#work): AI videos (AI podcast host, AI fashion film, AI stage performance) and AI visuals (product visuals for 365 by Arvento, AI product photography, cinematic stills)
 - [Media coverage](https://somawaqar.github.io/#media): coverage of the 2026 award
